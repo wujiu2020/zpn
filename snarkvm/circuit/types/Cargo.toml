@@ -1,0 +1,45 @@
+[package]
+name = "snarkvm-circuit-types"
+version = "3.7.1"
+authors = [ "The ZPN Team <hello@zpn.org>" ]
+description = "Primitive circuit for a decentralized virtual machine"
+homepage = ""
+repository = "https://github.com/ZPN/snarkVM"
+license = "Apache-2.0"
+edition = "2021"
+
+[dependencies.snarkvm-circuit-environment]
+path = "../environment"
+version = "=3.7.1"
+
+[dependencies.snarkvm-circuit-types-address]
+path = "./address"
+version = "=3.7.1"
+
+[dependencies.snarkvm-circuit-types-boolean]
+path = "./boolean"
+version = "=3.7.1"
+
+[dependencies.snarkvm-circuit-types-field]
+path = "./field"
+version = "=3.7.1"
+
+[dependencies.snarkvm-circuit-types-group]
+path = "./group"
+version = "=3.7.1"
+
+[dependencies.snarkvm-circuit-types-integers]
+path = "./integers"
+version = "=3.7.1"
+
+[dependencies.snarkvm-circuit-types-scalar]
+path = "./scalar"
+version = "=3.7.1"
+
+[dependencies.snarkvm-circuit-types-string]
+path = "./string"
+version = "=3.7.1"
+
+[dev-dependencies.console]
+package = "snarkvm-console"
+path = "../../console"

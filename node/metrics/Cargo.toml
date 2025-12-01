@@ -1,0 +1,50 @@
+[package]
+name = "snarkos-node-metrics"
+version = "3.7.1"
+authors = [ "The ZPN Team <hello@zpn.org>" ]
+description = "A node for a decentralized operating system"
+homepage = ""
+repository = ""
+keywords = [
+  "ZPN",
+  "cryptography",
+  "blockchain",
+  "decentralized",
+  "zero-knowledge"
+]
+categories = [ "cryptography", "cryptography::cryptocurrencies", "os" ]
+license = "Apache-2.0"
+edition = "2021"
+
+[features]
+default = [ "rayon", "snarkvm/metrics" ]
+locktick = [ "dep:locktick", "snarkvm/locktick" ]
+metrics = [ "snarkvm/metrics" ]
+serial = [ "snarkvm/metrics" ]
+test_targets = [ "snarkvm/test_targets" ]
+
+[dependencies.locktick]
+version = "0.3"
+features = [ "parking_lot" ]
+optional = true
+
+[dependencies.metrics-exporter-prometheus]
+version = "0.13"
+
+[dependencies.parking_lot]
+version = "0.12"
+
+[dependencies.rayon]
+version = "1"
+optional = true
+
+[dependencies.snarkvm]
+workspace = true
+features = [ "metrics" ]
+
+[dependencies.time]
+version = "0.3"
+
+[dependencies.tokio]
+version = "1.28"
+features = [ "rt" ]

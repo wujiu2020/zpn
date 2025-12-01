@@ -1,0 +1,227 @@
+[package]
+name = "snarkos"
+version = "3.7.1"
+authors = [ "The ZPN Team <hello@zpn.org>" ]
+description = "A decentralized operating system"
+homepage = ""
+repository = ""
+keywords = [
+  "ZPN",
+  "cryptography",
+  "blockchain",
+  "decentralized",
+  "zero-knowledge"
+]
+categories = [ "cryptography", "cryptography::cryptocurrencies", "os" ]
+license = "Apache-2.0"
+edition = "2021"
+rust-version = "1.83.0" # Attention - Change the MSRV in rust-toolchain and in .circleci/config.yml as well
+
+[workspace]
+members = [
+  "account",
+  "cli",
+  "display",
+  "node",
+  "node/bft",
+  "node/bft/events",
+  "node/bft/ledger-service",
+  "node/bft/storage-service",
+  "node/cdn",
+  "node/consensus",
+  "node/metrics",
+  "node/rest",
+  "node/router",
+  "node/router/messages",
+  "node/sync",
+  "node/sync/communication-service",
+  "node/sync/locators",
+  "node/tcp"
+]
+
+[workspace.dependencies.aleo-std]
+version = "1.0.1"
+default-features = false
+
+[workspace.dependencies.snarkvm] # If this is updated, the rev in `node/rest/Cargo.toml` must be updated as well.
+#path = "../snarkvm"
+#git = "https://github.com/ZPN/snarkvm.git"
+#rev = "e60c5b0"
+version = "=3.7.1"
+features = [ "circuit", "console", "rocks" ]
+
+[[bin]]
+name = "snarkos"
+path = "snarkos/main.rs"
+
+[features]
+default = [ "snarkos-cli/metrics", "snarkos-node-metrics", "snarkos-node/metrics", "snarkos-node-cdn/metrics" ]
+history = [ "snarkos-node/history" ]
+telemetry = [ "snarkos-node/telemetry" ]
+cuda = [
+  "snarkos-account/cuda",
+  "snarkos-cli/cuda",
+  "snarkos-node/cuda",
+  "snarkos-node-bft/cuda",
+  "snarkos-node-cdn/cuda",
+  "snarkos-node-consensus/cuda",
+  "snarkos-node-rest/cuda",
+  "snarkos-node-router/cuda",
+  "snarkos-node-sync/cuda"
+]
+locktick = [
+  "dep:locktick",
+  "dep:tracing",
+  "snarkos-node/locktick",
+  "snarkos-node-bft/locktick",
+  "snarkos-node-consensus/locktick",
+  "snarkos-node-metrics/locktick",
+  "snarkos-node-rest/locktick",
+  "snarkos-node-router/locktick",
+  "snarkos-node-sync/locktick",
+  "snarkos-node-tcp/locktick"
+]
+test_targets = [ "snarkos-cli/test_targets" ]
+
+[dependencies.anyhow]
+version = "1.0.79"
+
+[dependencies.clap]
+version = "4.4"
+features = [ "derive" ]
+
+[dependencies.crossterm]
+version = "0.27.0"
+
+[dependencies.locktick]
+version = "0.3"
+optional = true
+
+[dependencies.once_cell]
+version = "1"
+
+[dependencies.snarkos-account]
+path = "./account"
+version = "=3.7.1"
+
+[dependencies.snarkos-cli]
+path = "./cli"
+version = "=3.7.1"
+
+[dependencies.snarkos-display]
+path = "./display"
+version = "=3.7.1"
+
+[dependencies.snarkos-node]
+path = "./node"
+version = "=3.7.1"
+
+[dependencies.snarkos-node-bft]
+path = "./node/bft"
+version = "=3.7.1"
+
+[dependencies.snarkos-node-cdn]
+path = "./node/cdn"
+version = "=3.7.1"
+
+[dependencies.snarkos-node-consensus]
+path = "./node/consensus"
+version = "=3.7.1"
+
+[dependencies.snarkos-node-metrics]
+path = "./node/metrics"
+version = "=3.7.1"
+optional = true
+
+[dependencies.snarkos-node-rest]
+path = "./node/rest"
+version = "=3.7.1"
+
+[dependencies.snarkos-node-router]
+path = "./node/router"
+version = "=3.7.1"
+
+[dependencies.snarkos-node-sync]
+path = "./node/sync"
+version = "=3.7.1"
+
+[dependencies.snarkos-node-tcp]
+path = "./node/tcp"
+version = "=3.7.1"
+
+[target.'cfg(all(target_os = "linux", target_arch = "x86_64"))'.dependencies]
+tikv-jemallocator = "0.5"
+
+[dependencies.tracing]
+version = "0.1"
+optional = true
+
+[dev-dependencies.rusty-hook]
+version = "0.11.2"
+
+[build-dependencies.built]
+version = "0.7"
+features = [ "git2" ]
+
+[build-dependencies.walkdir]
+version = "2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+incremental = true
+# uncomment the 2 lines below when building with the locktick feature
+# debug = "line-tables-only"
+# strip = "none"
+
+[profile.bench]
+opt-level = 3
+debug = false
+rpath = false
+lto = "thin"
+incremental = true
+debug-assertions = false
+
+[profile.dev]
+opt-level = 2
+lto = "off"
+incremental = true
+
+[profile.test]
+opt-level = 2
+lto = "thin"
+incremental = true
+debug = true
+debug-assertions = true
+
+[patch.crates-io]
+snarkvm = { path = "snarkvm" }
+snarkvm-algorithms = { path = "snarkvm/algorithms" }
+snarkvm-algorithms-cuda = { path = "snarkvm/algorithms/cuda" }
+
+snarkvm-circuit = { path = "snarkvm/circuit" }
+snarkvm-circuit-account = { path = "snarkvm/circuit/account" }
+snarkvm-circuit-algorithms = { path = "snarkvm/circuit/algorithms" }
+snarkvm-circuit-collections = { path = "snarkvm/circuit/collections" }
+snarkvm-circuit-environment = { path = "snarkvm/circuit/environment" }
+snarkvm-circuit-environment-witness = { path = "snarkvm/circuit/environment/witness" }
+snarkvm-circuit-network = { path = "snarkvm/circuit/network" }
+snarkvm-circuit-program = { path = "snarkvm/circuit/program" }
+snarkvm-circuit-types = { path = "snarkvm/circuit/types" }
+
+snarkvm-console = { path = "snarkvm/console" }
+snarkvm-console-account = { path = "snarkvm/console/account" }
+snarkvm-console-algorithms = { path = "snarkvm/console/algorithms" }
+snarkvm-console-collections = { path = "snarkvm/console/collections" }
+snarkvm-console-network = { path = "snarkvm/console/network" }
+snarkvm-console-program = { path = "snarkvm/console/program" }
+snarkvm-console-types = { path = "snarkvm/console/types" }
+
+snarkvm-curves = { path = "snarkvm/curves" }
+snarkvm-fields = { path = "snarkvm/fields" }
+snarkvm-ledger = { path = "snarkvm/ledger" }
+snarkvm-metrics = { path = "snarkvm/metrics" }
+snarkvm-parameters = { path = "snarkvm/parameters" }
+snarkvm-synthesizer = { path = "snarkvm/synthesizer" }
+snarkvm-utilities = { path = "snarkvm/utilities" }
+# snarkvm-wasm = { path = "snarkvm/wasm" }

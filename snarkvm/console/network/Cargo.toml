@@ -1,0 +1,82 @@
+[package]
+name = "snarkvm-console-network"
+version = "3.7.1"
+authors = [ "The ZPN Team <hello@zpn.org>" ]
+description = "Network console library for a decentralized virtual machine"
+homepage = ""
+repository = "https://github.com/ZPN/snarkVM"
+license = "Apache-2.0"
+edition = "2021"
+
+[features]
+default = [ "snarkvm-algorithms/polycommit_full" ]
+wasm = [
+  "snarkvm-algorithms/polycommit_wasm",
+  "snarkvm-parameters/wasm"
+]
+test = [ ]
+test_targets = [ ]
+test_consensus_heights = [ ]
+
+[dependencies.snarkvm-algorithms]
+path = "../../algorithms"
+version = "=3.7.1"
+default-features = false
+features = [ "snark" ]
+
+[dependencies.snarkvm-console-algorithms]
+path = "../algorithms"
+version = "=3.7.1"
+
+[dependencies.snarkvm-console-collections]
+path = "../collections"
+version = "=3.7.1"
+
+[dependencies.snarkvm-console-network-environment]
+path = "./environment"
+version = "=3.7.1"
+
+[dependencies.snarkvm-console-types]
+path = "../types"
+version = "=3.7.1"
+default-features = false
+features = [ "field", "group", "scalar" ]
+
+[dependencies.snarkvm-curves]
+path = "../../curves"
+version = "=3.7.1"
+default-features = false
+
+[dependencies.snarkvm-fields]
+path = "../../fields"
+version = "=3.7.1"
+default-features = false
+
+[dependencies.snarkvm-parameters]
+path = "../../parameters"
+version = "=3.7.1"
+
+[dependencies.snarkvm-utilities]
+path = "../../utilities"
+version = "=3.7.1"
+
+[dependencies.anyhow]
+version = "1.0.73"
+
+[dependencies.indexmap]
+version = "2"
+
+[dependencies.itertools]
+version = "0.11.0"
+
+[dependencies.lazy_static]
+version = "1.4"
+
+[dependencies.once_cell]
+version = "1.18"
+
+[dependencies.paste]
+version = "1"
+
+[dependencies.serde]
+version = "1.0"

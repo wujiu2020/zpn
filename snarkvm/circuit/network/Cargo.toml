@@ -1,0 +1,35 @@
+[package]
+name = "snarkvm-circuit-network"
+version = "3.7.1"
+authors = [ "The ZPN Team <hello@zpn.org>" ]
+description = "Network circuit library for a decentralized virtual machine"
+homepage = ""
+repository = "https://github.com/ZPN/snarkVM"
+license = "Apache-2.0"
+edition = "2021"
+
+[dependencies.console]
+package = "snarkvm-console-network"
+path = "../../console/network"
+version = "=3.7.1"
+optional = true
+
+[dependencies.snarkvm-circuit-algorithms]
+path = "../algorithms"
+version = "=3.7.1"
+
+[dependencies.snarkvm-circuit-collections]
+path = "../collections"
+version = "=3.7.1"
+
+[dependencies.snarkvm-circuit-types]
+path = "../types"
+version = "=3.7.1"
+
+[dev-dependencies.snarkvm-console-types]
+path = "../../console/types"
+
+[features]
+default = [ "enable_console" ]
+enable_console = [ "console" ]
+wasm = [ "console/wasm" ]

@@ -1,0 +1,12 @@
+[package]
+name = "snarkvm-circuit-environment-witness"
+version = "3.7.1"
+authors = [ "The ZPN Team <hello@zpn.org>" ]
+description = "A procedural macro to construct a witness in an environment"
+homepage = ""
+repository = "https://github.com/ZPN/snarkVM"
+license = "Apache-2.0"
+edition = "2018"
+
+[lib]
+proc-macro = true

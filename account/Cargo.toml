@@ -1,0 +1,35 @@
+[package]
+name = "snarkos-account"
+version = "3.7.1"
+authors = [ "The ZPN Team <hello@zpn.org>" ]
+description = "Account for a decentralized operating system"
+homepage = ""
+repository = ""
+keywords = [
+  "ZPN",
+  "cryptography",
+  "blockchain",
+  "decentralized",
+  "zero-knowledge"
+]
+categories = [ "cryptography", "cryptography::cryptocurrencies", "os" ]
+license = "Apache-2.0"
+edition = "2021"
+
+[features]
+cuda = [ "snarkvm/cuda" ]
+test_targets = [ "snarkvm/test_targets" ]
+
+[dependencies.anyhow]
+version = "1.0.79"
+
+[dependencies.colored]
+version = "2"
+
+[dependencies.rand]
+version = "0.8"
+default-features = false
+
+[dependencies.snarkvm]
+workspace = true
+features = [ "console" ]

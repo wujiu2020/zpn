@@ -1,0 +1,142 @@
+[package]
+name = "snarkvm-ledger-puzzle"
+version = "3.7.1"
+authors = [ "The ZPN Team <hello@zpn.org>" ]
+description = "Puzzle for a decentralized virtual machine"
+homepage = ""
+repository = "https://github.com/ZPN/snarkVM"
+keywords = [
+  "ZPN",
+  "cryptography",
+  "blockchain",
+  "decentralized",
+  "zero-knowledge"
+]
+categories = [
+  "compilers",
+  "cryptography",
+  "mathematics",
+  "wasm",
+  "web-programming"
+]
+include = [ "Cargo.toml", "src", "README.md", "LICENSE.md" ]
+license = "Apache-2.0"
+edition = "2021"
+
+#[lib]
+## crate-type = ["staticlib"]
+#crate-type = ["rlib", "dylib"]
+#name = "snarkvm_ledger_puzzle"
+
+[[bench]]
+name = "puzzle"
+path = "benches/puzzle.rs"
+harness = false
+required-features = [ "setup" ]
+
+[features]
+default = [ "indexmap/rayon", "rayon", "alloc","multicore", "dusk_bls12_381"]
+alloc = []
+dusk_bls12_381 = ["dusk-bls12_381","dusk-bytes"]
+multicore = ["lazy_static", "log", "num_cpus", "rayon"]
+cuda = [ "snarkvm-algorithms/cuda" ]
+locktick = [ "dep:locktick", "snarkvm-algorithms/locktick" ]
+serial = [ "console/serial", "snarkvm-algorithms/serial" ]
+setup = [ ]
+timer = [ "aleo-std/timer" ]
+wasm = [ "console/wasm", "snarkvm-algorithms/wasm" ]
+
+[dependencies.console]
+package = "snarkvm-console"
+path = "../../console"
+version = "=3.7.1"
+
+[dependencies.snarkvm-algorithms]
+path = "../../algorithms"
+version = "=3.7.1"
+
+[dependencies.aleo-std]
+version = "1.0.1"
+default-features = false
+
+[dependencies.anyhow]
+version = "1.0.73"
+
+[dependencies.bincode]
+version = "1"
+
+[dependencies.indexmap]
+version = "2.0"
+features = [ "serde", "rayon" ]
+
+[dependencies.locktick]
+version = "0.3"
+features = [ "parking_lot" ]
+optional = true
+
+[dependencies.lru]
+version = "0.12"
+
+[dependencies.once_cell]
+version = "1.18"
+
+[dependencies.parking_lot]
+version = "0.12"
+
+[dependencies.rand]
+version = "0.8"
+
+[dependencies.rand_chacha]
+version = "0.3.1"
+
+[dependencies.rayon]
+version = "1"
+optional = true
+
+[dependencies.serde_json]
+version = "1.0"
+features = [ "preserve_order" ]
+
+[dev-dependencies.console]
+package = "snarkvm-console"
+path = "../../console"
+features = [ "test" ]
+
+[dev-dependencies.criterion]
+version = "0.5.1"
+
+[dev-dependencies.rand]
+version = "0.8"
+
+[dev-dependencies.snarkvm-ledger-puzzle-epoch]
+path = "epoch"
+
+[dependencies.tracing]
+version = "0.1"
+
+[dependencies]
+libc = "0.2"
+cxx = "1.0"
+cfg-if = "1.0"
+
+dusk-plonk={version = "0.21.0"}
+dusk-bls12_381 = {version = "0.14.2", default-features = false, features = ["groups", "pairings","experimental"], optional = true}
+halo2_proofs = { git = "https://github.com/privacy-scaling-explorations/halo2.git", tag = "v2023_02_02", optional = true}
+halo2curves = { git = 'https://github.com/privacy-scaling-explorations/halo2curves.git', tag = "0.3.1" , optional = true}
+# halo2_proofs = { git = "https://gitee.com/hardseal/scroll_tech_halo2.git", branch= "acc-soc", optional = true}
+# halo2curves = { git = 'https://gitee.com/hardseal/scroll_tech_halo2curves.git', branch = "acc-main" , optional = true}
+ff = "0.13"
+bls12_381 =  {version = "0.8.0", optional = true}
+dusk-bytes = { version = "0.1", optional = true }
+bellman = { version =  "0.14.0", optional = true }
+#rand_core = { version = "0.9.3", default-features = false, features = ["os_rng", "std"] }
+rand_core = { version = "0.6", default-features = false, features = ["getrandom"] }
+lazy_static = { version = "1.4.0", optional = true }
+log = { version = "0.4", optional = true }
+num_cpus = { version = "1", optional = true }
+colored={version = "2" }
+ark-std = { version = "0.3.0", features = ["print-trace"] }
+rust-ini = "0.21"
+chrono = "0.4"
+sha2 = "0.10.9"
+blake2 = "0.10"
